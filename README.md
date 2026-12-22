@@ -99,6 +99,27 @@ print(f"Guest: {metadata['guest']}")
 print(f"Title: {metadata['title']}")
 ```
 
+### Weekly thought partner (Claude Code)
+
+With Granola MCP configured and available to Claude Code, run `/weekly-thought-partner` for an on-demand check-in based on meetings from the last seven days. Add an optional focus, for example `/weekly-thought-partner team communication`.
+
+To schedule it on macOS, run this once from the repository:
+
+```bash
+bash scripts/install-weekly-thought-partner-macos.sh
+```
+
+The LaunchAgent runs Monday at 9:00 and Friday at 15:00 in the Mac's local timezone, saves each reflection to `.thought-partner/`, and shows a desktop notification when it is ready. The folder is git-ignored and created with private permissions; the reflections are not committed. Claude Code must be installed, authenticated, and able to use the configured Granola MCP and read-only repository tools in non-interactive mode. Unapproved tools are denied rather than prompting or being granted broad permissions; failures are recorded in `.thought-partner/runner.log` and trigger a notification.
+
+Claude models run on Anthropic's service, so meeting content and selected transcript excerpts used for the reflection are sent to Claude. The local scheduler does not save Granola notes, only the generated reflections and its logs.
+
+To remove the schedule, run:
+
+```bash
+launchctl bootout "gui/$(id -u)" "$HOME/Library/LaunchAgents/com.lennys.weekly-thought-partner.plist"
+rm "$HOME/Library/LaunchAgents/com.lennys.weekly-thought-partner.plist"
+```
+
 ## Episode Count
 
 This archive contains **269 transcripts** from Lenny's Podcast episodes.
